@@ -1,6 +1,6 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>EVO PARK • תעלומת היער הצהוב | 24</title><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><link rel="icon" href="data:,"><style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#081d1f;color:#fffbed;font:18px Arial,sans-serif;user-select:none;touch-action:none}canvas{display:block}#game,#home,#glass,#flash{position:absolute;inset:0}#game{cursor:grab}#game canvas{width:100%;height:100%}#home{pointer-events:none;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;padding:0 7.8vw;background:linear-gradient(267deg,#031619c9 0%,#0316198a 23%,#051c1b12 57%,transparent 79%),linear-gradient(0deg,#07181791,transparent 32%)}#glass{pointer-events:none;box-shadow:inset 0 0 13vmin #0318197a}
-button{font:inherit;color:inherit;cursor:pointer;pointer-events:auto;background:#092022c7;border:1px solid #f8f2daab;border-radius:55px;padding:.75em 1.32em;font-weight:700;transition:background .2s,transform .18s}button:hover,button:focus-visible{transform:translateY(-3px);background:#143e3c;outline:2px solid #ffdc87}#play{background:#ffca54;border-color:#ffda78;color:#0c2524;font-size:clamp(18px,1.58vw,28px);padding-inline:1.57em;box-shadow:0 5px 33px #ffce5026}#play:hover{background:#fff1a8}
+button{font:inherit;color:inherit;cursor:pointer;pointer-events:auto;background:#092022c7;border:1px solid #f8f2daab;border-radius:55px;padding:.75em 1.32em;font-weight:700;transition:background .2s,transform .18s}button:hover,button:focus-visible{transform:translateY(-3px);background:#143e3c;outline:2px solid #ffdc87}#toSite{pointer-events:auto;color:inherit;text-decoration:none;font-weight:700;background:#092022c7;border:1px solid #f8f2daab;border-radius:55px;padding:.75em 1.32em}#toSite:hover,#toSite:focus-visible{background:#143e3c;outline:2px solid #ffdc87}#play{background:#ffca54;border-color:#ffda78;color:#0c2524;font-size:clamp(18px,1.58vw,28px);padding-inline:1.57em;box-shadow:0 5px 33px #ffce5026}#play:hover{background:#fff1a8}
 #title{line-height:.87;direction:ltr;font-family:Arial,sans-serif;font-size:clamp(74px,min(10vw,16vh),192px);font-weight:1000;text-align:right;letter-spacing:-.07em;filter:drop-shadow(0 3px 16px #08130e42);margin-left:auto;transform:skewX(-6deg);margin-bottom:2.3vh}#title span{color:#ffd071}
 h1{font-size:clamp(25px,min(3.1vw,5vh),60px);margin:0 0 1.1vh;font-weight:800;letter-spacing:-.04em}p{margin:0 0 3.4vh;line-height:1.45;font-size:clamp(16px,1.56vw,28px);color:#f4f4e4;text-shadow:0 2px 5px #061819}
 #tools,#nav,#signature,#below{display:flex;align-items:center;gap:12px}#tools{position:absolute;left:3vw;top:4vh;font-size:clamp(14px,1.22vw,23px)}#signature{position:absolute;right:7.8vw;top:4vh;font-weight:700;font-size:clamp(14px,1.28vw,24px);color:#fff7dd}#below{position:absolute;bottom:4vh;right:7.8vw;max-width:72vw;color:#fff4d7;font-size:clamp(14px,1.18vw,22px);text-shadow:0 2px 4px #000}#below:before{content:'';width:22px;height:3px;background:#ffbc49}
@@ -10,7 +10,7 @@ h1{font-size:clamp(25px,min(3.1vw,5vh),60px);margin:0 0 1.1vh;font-weight:800;le
 #title{font-size:clamp(68px,min(9.3vw,15vh),175px);letter-spacing:-.065em}#title span{color:#f5d580}#glass{box-shadow:inset 0 0 14vmin #03181991;background:linear-gradient(140deg,#ffdf9020,transparent 34%,#0326290c)}#play{background:#ffda81;border:0}
 body,button,output,h1,#title{font-family:Arial,sans-serif}</style></head><body>
 <output id="frameStats" dir="ltr" hidden style="position:fixed;bottom:1.3vh;left:1.4vw;z-index:8;padding:7px 13px;font:14px Arial,sans-serif;color:white;background:#061e26df;border-radius:9px;pointer-events:none"></output><div id="game"></div><div id="glass"></div><canvas id="overlay" hidden></canvas><div id="flash"></div>
-<section id="home"><div id="tools"><button id="vr">VR  ·  מעקב ידיים</button><button id="mute">צליל פעיל</button></div>
+<section id="home"><div id="tools"><button id="vr">VR  ·  מעקב ידיים</button><button id="mute">צליל פעיל</button><a id="toSite" href="https://stemvrlabs.vercel.app/">חזרה לאתר הניסויים</a></div>
 <div id="signature"><svg width="37" height="39" viewBox="0 0 44 44" fill="none" stroke="#ffcd6e" stroke-width="2.4" stroke-linecap="round"><path d="M22 2 40 12v20L22 42 4 32V12Z"/><ellipse cx="22" cy="24" rx="8" ry="11"/><path d="M22 16v18m-7-14h14m0 6 5 4m-19-4-5 4m19-11 5-4M15 19l-5-4M18 13l-2-4m10 4 2-4"/></svg> יחידת חקר ושיקום &nbsp; / &nbsp; שמורת נחל ענבר</div>
 <div id="title">EVO<br><span>PARK</span></div><h1>תעלומת היער הצהוב</h1>
 <p>מחר ישוחררו 100 חיפושיות בשמורה.<br>צאו לשטח, בדקו הסוואה ובחרו אילו צבעים לשחרר.</p>
@@ -5354,7 +5354,7 @@ if(o==="owl"){U(0,"ראיות מהטבע  /  פינלנד","לילית מצוי�
  small('journal','יומן',24,20,94,()=>A("book"))
  small('hub','מרכוז',123,20,102,t.recenter)
  small('sound',t.on()?'צליל':'שקט',232,20,96,t.mute)
- if(t.xr())small('xr','יציאה',336,20,92,t.exit)
+ small('xr','יציאה',336,20,92,t.home)
  if(lab&&R.page==='means'&&!R.controls){
  for(let j=0;j<5;j++){
  let x=1000-100*j
