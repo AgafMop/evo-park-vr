@@ -4039,6 +4039,23 @@ function expedition19(W,L,app){
  function observe(){
  if(mode==='tour'&&reached&&leg===4)app.cut(enterLab)
  }
+ // Skipping keeps the two field photos, which the final report relies on.
+ function skipTour(){
+ if(mode!=='tour'||!s.lives)return
+ app.cut(()=>{
+ brake();aiming=false;huntStage=0;chosen=null;hiddenPick=null;targets=[];focus=null;W.mark(null);W.resetHunt()
+ log('skip-tour',leg)
+ for(const a of [0,1]){
+ if(s.files[a])continue
+ const j=a?3:1,g=W.groups[j],b=g.actors.find(o=>o.userData.tag)
+ let photo=null
+ try{W.move(W.stations[j]-2.14,0);W.weather(a);W.frame(4);photo=app.capture?.(b)}catch{}
+ s.files[a]=[tagName,'ירוק',a?'אחרי':'לפני',photo,g.actors.filter(o=>o.userData.col===2).length]
+ }
+ s.tag=true;s.max=60+[0,1,2,3].reduce((n,i)=>n+(s.badges['field'+i]||0),0)
+ leg=4;s.leg=4;enterLab();save()
+ })
+ }
  function beginReport(){
  app.wide?.();brake();L.show(false);W.move(W.stations[4]-2.14,0);W.weather(1)
  mode='report';review=0;phase=0;leg=4;s.leg=4;s.lab=false;s.reporting=true
@@ -4191,7 +4208,7 @@ function expedition19(W,L,app){
  function reviewChoice(j){
  if(review!==1)return
  s.explanation={initial:s.guess?.label,answer:['לצהובות היו בממוצע יותר צאצאים לכל חיפושית','הירוקות הפכו לצהובות','נכנסו צהובות מבחוץ'][j],correct:j===0}
- s.notes.push({stage:4,text:'ההשערה שלי ביער הייתה ״'+s.explanation.initial+'״. במכל בחרתי בהסבר ״'+s.explanation.answer+'״. בהדמיה הצבע עובר בתורשה. כשחיפושיות בצבע מסוים מעמידות יותר צאצאים בממוצע, הצבע יכול להפוך לנפוץ יותר.'})
+ s.notes.push({stage:4,text:(s.guess?'ההשערה שלי ביער הייתה ״'+s.explanation.initial+'״. ':'')+'במכל בחרתי בהסבר ״'+s.explanation.answer+'״. בהדמיה הצבע עובר בתורשה. כשחיפושיות בצבע מסוים מעמידות יותר צאצאים בממוצע, הצבע יכול להפוך לנפוץ יותר.'})
  review=2;log('explain-selection',s.explanation);app.sound('ping');app.refresh()
  }
  function report(){
@@ -4382,7 +4399,7 @@ function expedition19(W,L,app){
  for(let why of reasons)act(why,()=>{s.recovery.reason=why;s.notes.push({stage:4,text:'המלצה לשחרור. '+mixLine()+'. הנימוק שלי הוא '+why+'. הממצא שבחרתי הוא שבבדיקה שלנו '+s.evidence[evidenceId].summary});log('recommendation',s.recovery);report()})
  }
  }else if(mode==='ending'){
- title='שמורת נחל ענבר';task='ההמלצה נמסרה לתמר   ·   '+s.points+' מתוך 100 נקודות';clue='זו תחזית מהדמיה. בשמורה נצטרך לבדוק מי באמת שרד והעמיד צאצאים.'
+ title='שמורת נחל ענבר';task='ההמלצה נמסרה לתמר   ·   '+s.points+' מתוך '+(s.max||100)+' נקודות';clue='זו תחזית מהדמיה. בשמורה נצטרך לבדוק מי באמת שרד והעמיד צאצאים.'
  if(s.check?.done)clue='אתגרי הברירה הטבעית   ·   '+s.check.answers.filter(a=>a.correct).length+' תשובות נכונות מתוך '+evoCases24.length
  act(s.check?.done?'סבב אתגרים נוסף':s.check?'המשך האתגרים':'עש הפלפל ועוד 5 אתגרים',startChecks,true)
  act('יומן החקר',()=>app.show('book'));act('תפריט ראשי',app.home)
@@ -4391,7 +4408,7 @@ function expedition19(W,L,app){
  if(!s.lives){
  buttons.length=0;task=guidance='נגמרו הלבבות. נסו שוב מהנקודה הזאת';clue='ההתקדמות נשמרה. בניסיון הבא תקבלו שלושה לבבות.';act('ניסיון נוסף',retry,true)
  }
- return {...s,checkAnswer,nextCheck,review,feedback,page,demo,mode,title,task,score,clue,buttons,focus,narrator,record,leg,k,d,A,phase,controls,rep,guidance,progress:Math.min(1,dist/(W.stations[4]-2.14)),near:reached,aiming,bet,playing,plan:mode==='lab'?design():null,summary:mode==='lab'&&phase===2&&!controls?comparison():null}
+ return {...s,checkAnswer,nextCheck,skipTour,review,feedback,page,demo,mode,title,task,score,clue,buttons,focus,narrator,record,leg,k,d,A,phase,controls,rep,guidance,progress:Math.min(1,dist/(W.stations[4]-2.14)),near:reached,aiming,bet,playing,plan:mode==='lab'?design():null,summary:mode==='lab'&&phase===2&&!controls?comparison():null}
  }
  function stride(){
  if(app.modal())return
@@ -5355,6 +5372,7 @@ if(o==="owl"){U(0,"ראיות מהטבע  /  פינלנד","לילית מצוי�
  small('hub','מרכוז',123,20,102,t.recenter)
  small('sound',t.on()?'צליל':'שקט',232,20,96,t.mute)
  small('xr','יציאה',336,20,92,t.home)
+ if(mode==='tour'&&R.lives){_(440,22,186,52,'rgba(2,22,24,.79)',gold,26);small('skip','דלגו למעבדה',440,20,186,R.skipTour)}
  if(lab&&R.page==='means'&&!R.controls){
  for(let j=0;j<5;j++){
  let x=1000-100*j
@@ -5382,7 +5400,7 @@ if(o==="owl"){U(0,"ראיות מהטבע  /  פינלנד","לילית מצוי�
  const y=R.yellow,pct=v=>v==null?'אין נתון':Ir(v)+'%'
  _(170,192,1260,466,'rgba(4,29,29,.94)','#60958a88',30)
  if(R.review===1){
- shadow('ההשערה שלכם ביער   ·   '+(R.guess?.label||'הצהובות שרדו יותר'),800,241,33,mint,'center',1150)
+ shadow(R.guess?'ההשערה שלכם ביער   ·   '+R.guess.label:'אחרי הבצורת נראו ביער יותר חיפושיות צהובות',800,241,33,mint,'center',1150)
  shadow('אותו הרכב בתחילת הניסוי   ·   אחוז הצהובות אחרי 10 דורות   ·   ממוצע של 5 הרצות',800,301,27,gn,'center',1200)
  ;[[y.start,'בהתחלה בשני המכלים'],[y.dry,'אחרי הבצורת'],[y.green,'כשהעלים נשארו ירוקים']].forEach(([v,l],j)=>{
  const x=1196-396*j
